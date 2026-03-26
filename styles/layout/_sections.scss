@@ -1,0 +1,61 @@
+@use '../variables/spacing' as spacing;
+@use '../variables/colors' as colors;
+@use '../variables/typography' as typo;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// SECTIONS
+// ============================================================
+
+.section {
+  padding-top: spacing.$spacingSectionPad;
+  padding-bottom: spacing.$spacingSectionPad;
+  position: relative;
+}
+
+// Eyebrow + title + subtitle pattern used at the top of each section
+.sectionHeader {
+  text-align: center;
+  margin-bottom: spacing.$spacing16;
+
+  &__eyebrow {
+    display: block;
+    font-size: typo.$fontSizeXs;
+    letter-spacing: typo.$letterSpacingWidest;
+    text-transform: uppercase;
+    color: colors.$colorAccent;
+    margin-bottom: spacing.$spacing3;
+  }
+
+  &__title {
+    font-size: typo.$fontSize3xl;
+    color: colors.$colorTextPrimary;
+    margin-bottom: spacing.$spacing4;
+
+    @include mix.respondTo(md) {
+      font-size: typo.$fontSize4xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: typo.$fontSizeMd;
+    color: colors.$colorTextSecondary;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// Background surface variants
+.section--dark    { background-color: colors.$colorBackground; }
+.section--surface { background-color: colors.$colorSurface; }
+.section--accent  { background-color: colors.$colorBrandPrimary; color: colors.$colorDark; }
+
+// Accent divider line between sections
+.sectionDivider {
+  width: 60px;
+  height: 3px;
+  background-color: colors.$colorAccent;
+  margin: spacing.$spacing8 auto;
+  border: none;
+}

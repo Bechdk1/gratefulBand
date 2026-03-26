@@ -1,0 +1,72 @@
+@use '../variables/colors' as colors;
+@use '../variables/spacing' as spacing;
+@use '../variables/typography' as typo;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// NAV
+// ============================================================
+
+.nav {
+  @include mix.flexContainer($justify: space-between, $align: center);
+  padding: spacing.$spacing4 0;
+  position: relative;
+
+  &__brand {
+    font-family: typo.$fontFamilyDisplay;
+    font-size: typo.$fontSizeXl;
+    font-weight: typo.$fontWeightBlack;
+    letter-spacing: typo.$letterSpacingWide;
+    color: colors.$colorAccent;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    @include mix.flexContainer($gap: spacing.$spacing8, $align: center);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include mix.respondBelow(md) {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: colors.$colorSurface;
+      padding: spacing.$spacing6;
+      z-index: spacing.$zDropdown;
+
+      .nav--open & {
+        @include mix.flexContainer($flexD: column, $gap: spacing.$spacing4);
+        display: flex;
+      }
+    }
+  }
+
+  &__link {
+    font-size: typo.$fontSizeSm;
+    font-weight: typo.$fontWeightSemiBold;
+    letter-spacing: typo.$letterSpacingWide;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: colors.$colorTextSecondary;
+    @include mix.transition(color);
+
+    &:hover,
+    &--active { color: colors.$colorAccent; }
+  }
+
+  // Hamburger toggle — mobile only
+  &__toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: spacing.$spacing2;
+    color: colors.$colorTextPrimary;
+
+    @include mix.respondBelow(md) { display: block; }
+  }
+}

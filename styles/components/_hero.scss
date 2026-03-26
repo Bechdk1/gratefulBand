@@ -1,0 +1,93 @@
+@use '../variables/colors' as colors;
+@use '../variables/spacing' as spacing;
+@use '../variables/typography' as typo;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// HERO
+// ============================================================
+
+.hero {
+  min-height: 100svh;
+  min-height: 100vh;   // fallback for older browsers
+  position: relative;
+  @include mix.flexContainer($flexD: column, $justify: center, $align: center);
+  text-align: center;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: spacing.$zBase;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: colors.$gradientHero;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: spacing.$zRaised;
+    padding: spacing.$spacing20 spacing.$spacing6;
+  }
+
+  &__eyebrow {
+    display: block;
+    font-size: typo.$fontSizeXs;
+    letter-spacing: typo.$letterSpacingWidest;
+    text-transform: uppercase;
+    color: colors.$colorAccent;
+    margin-bottom: spacing.$spacing4;
+  }
+
+  &__title {
+    font-family: typo.$fontFamilyDisplay;
+    font-size: typo.$fontSize4xl;
+    font-weight: typo.$fontWeightBlack;
+    letter-spacing: typo.$letterSpacingTight;
+    color: colors.$colorTextPrimary;
+    line-height: typo.$lineHeightTight;
+    margin-bottom: spacing.$spacing6;
+    text-transform: uppercase;
+
+    @include mix.respondTo(md) {
+      font-size: typo.$fontSize5xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: typo.$fontSizeLg;
+    color: colors.$colorTextSecondary;
+    max-width: 560px;
+    margin: 0 auto spacing.$spacing10;
+
+    @include mix.respondTo(md) {
+      font-size: typo.$fontSizeXl;
+    }
+  }
+
+  &__actions {
+    @include mix.flexContainer($justify: center, $wrap: wrap, $gap: spacing.$spacing4);
+  }
+
+  // Animated scroll-down cue
+  &__scrollCue {
+    position: absolute;
+    bottom: spacing.$spacing8;
+    left: 50%;
+    transform: translateX(-50%);
+    color: colors.$colorTextMuted;
+    animation: heroBounce 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes heroBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}

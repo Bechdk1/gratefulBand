@@ -1,0 +1,51 @@
+@use '../variables/spacing' as spacing;
+@use '../variables/breakpoints' as bp;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// CONTAINER
+// ============================================================
+
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: spacing.$spacingContainerPad;
+  padding-right: spacing.$spacingContainerPad;
+
+  @include mix.respondTo(sm) {
+    max-width: bp.$containerMaxSm;
+  }
+
+  @include mix.respondTo(md) {
+    max-width: bp.$containerMaxMd;
+    padding-left: spacing.$spacing8;
+    padding-right: spacing.$spacing8;
+  }
+
+  @include mix.respondTo(lg) {
+    max-width: bp.$containerMaxLg;
+  }
+
+  @include mix.respondTo(xl) {
+    max-width: bp.$containerMaxXl;
+    padding-left: spacing.$spacing10;
+    padding-right: spacing.$spacing10;
+  }
+
+  @include mix.respondTo(2xl) {
+    max-width: bp.$containerMax2xl;
+  }
+}
+
+// Narrow variant — text-heavy sections (bio, press)
+.container--narrow {
+  max-width: 720px;
+}
+
+// Full-bleed variant — hero, full-width banners
+.container--fluid {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}

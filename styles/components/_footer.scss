@@ -1,0 +1,99 @@
+@use '../variables/colors' as colors;
+@use '../variables/spacing' as spacing;
+@use '../variables/typography' as typo;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// FOOTER
+// ============================================================
+
+.footer {
+  background-color: colors.$colorSurface;
+  border-top: 1px solid colors.$colorBorder;
+  padding-top: spacing.$spacing16;
+  padding-bottom: spacing.$spacing8;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: spacing.$spacing12;
+
+    @include mix.respondTo(md) {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+
+  &__brand {
+    font-family: typo.$fontFamilyDisplay;
+    font-size: typo.$fontSizeXl;
+    font-weight: typo.$fontWeightBlack;
+    color: colors.$colorAccent;
+    text-transform: uppercase;
+    margin-bottom: spacing.$spacing4;
+  }
+
+  &__tagline {
+    color: colors.$colorTextMuted;
+    font-size: typo.$fontSizeSm;
+    line-height: typo.$lineHeightRelaxed;
+  }
+
+  &__heading {
+    font-size: typo.$fontSizeSm;
+    font-weight: typo.$fontWeightBold;
+    letter-spacing: typo.$letterSpacingWidest;
+    text-transform: uppercase;
+    color: colors.$colorTextPrimary;
+    margin-bottom: spacing.$spacing4;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__link {
+    display: block;
+    padding: spacing.$spacing1 0;
+    color: colors.$colorTextMuted;
+    text-decoration: none;
+    font-size: typo.$fontSizeSm;
+    @include mix.transition(color);
+
+    &:hover { color: colors.$colorAccent; }
+  }
+
+  &__social {
+    @include mix.flexContainer($gap: spacing.$spacing4);
+    margin-top: spacing.$spacing6;
+  }
+
+  &__socialIcon {
+    width: 36px;
+    height: 36px;
+    @include mix.flexContainer($justify: center, $align: center);
+    border: 1px solid colors.$colorBorder;
+    border-radius: spacing.$radiusSm;
+    color: colors.$colorTextMuted;
+    text-decoration: none;
+    @include mix.transition(border-color color);
+
+    &:hover {
+      border-color: colors.$colorAccent;
+      color: colors.$colorAccent;
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid colors.$colorBorder;
+    margin-top: spacing.$spacing12;
+    padding-top: spacing.$spacing6;
+    @include mix.flexContainer($justify: space-between, $align: center, $wrap: wrap, $gap: spacing.$spacing4);
+  }
+
+  &__copy {
+    font-size: typo.$fontSizeXs;
+    color: colors.$colorTextMuted;
+  }
+}

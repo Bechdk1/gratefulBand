@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Grateful Band</title>
+    <link rel="stylesheet" href="styles/base/main.css" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+      <div class="container">
+        <div class="header__inner">
+          <nav class="nav" id="nav">
+            <a href="#" class="nav__brand">Grateful</a>
+
+            <ul class="nav__list" id="navList">
+              <li><a href="#music" class="nav__link">Music</a></li>
+              <li><a href="#tour" class="nav__link">Tour</a></li>
+              <li><a href="#band" class="nav__link">Band</a></li>
+              <li><a href="#contact" class="nav__link">Contact</a></li>
+            </ul>
+
+            <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div
+        class="hero__bg"
+        style="
+          background-image: url(&quot;https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1600&q=80&quot;);
+        "
+      ></div>
+      <div class="hero__content">
+        <span class="hero__eyebrow">Est. 1995 &middot; Rock &amp; Soul</span>
+        <h1 class="hero__title">The Grateful<br />Band</h1>
+        <p class="hero__subtitle">
+          Born from the desert heat, tuned to frequencies the radio won't touch.
+        </p>
+        <div class="hero__actions">
+          <a href="#music" class="btn btn--primary btn--lg">Latest Album</a>
+          <a href="#tour" class="btn btn--ghost btn--lg">Tour Dates</a>
+        </div>
+      </div>
+      <div class="hero__scrollCue" aria-hidden="true">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===== MUSIC ===== -->
+    <section class="section section--dark" id="music">
+      <div class="container">
+        <div class="sectionHeader">
+          <span class="sectionHeader__eyebrow">Discography</span>
+          <h2 class="sectionHeader__title">Our Music</h2>
+          <hr class="sectionDivider" />
+          <p class="sectionHeader__subtitle">
+            Three decades of riffs, stories, and sleepless nights pressed into
+            vinyl.
+          </p>
+        </div>
+
+        <div class="grid--3">
+          <div class="albumCard">
+            <div class="albumCard__artwork">
+              <img
+                src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80"
+                alt="Dust & Thunder album cover"
+              />
+            </div>
+            <div class="albumCard__body">
+              <p class="albumCard__year">2024</p>
+              <h3 class="albumCard__title">Dust &amp; Thunder</h3>
+              <p class="albumCard__trackCount">11 tracks &middot; 48 min</p>
+              <div class="albumCard__actions">
+                <a href="#" class="btn btn--primary btn--sm">Listen</a>
+                <a href="#" class="btn btn--secondary btn--sm">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="albumCard">
+            <div class="albumCard__artwork">
+              <img
+                src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80"
+                alt="Midnight Frequencies album cover"
+              />
+            </div>
+            <div class="albumCard__body">
+              <p class="albumCard__year">2021</p>
+              <h3 class="albumCard__title">Midnight Frequencies</h3>
+              <p class="albumCard__trackCount">9 tracks &middot; 41 min</p>
+              <div class="albumCard__actions">
+                <a href="#" class="btn btn--primary btn--sm">Listen</a>
+                <a href="#" class="btn btn--secondary btn--sm">Details</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="albumCard">
+            <div class="albumCard__artwork">
+              <img
+                src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&q=80"
+                alt="Red Canyon Sessions album cover"
+              />
+            </div>
+            <div class="albumCard__body">
+              <p class="albumCard__year">2018</p>
+              <h3 class="albumCard__title">Red Canyon Sessions</h3>
+              <p class="albumCard__trackCount">13 tracks &middot; 57 min</p>
+              <div class="albumCard__actions">
+                <a href="#" class="btn btn--primary btn--sm">Listen</a>
+                <a href="#" class="btn btn--secondary btn--sm">Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOUR ===== -->
+    <section class="section section--surface" id="tour">
+      <div class="container">
+        <div class="sectionHeader">
+          <span class="sectionHeader__eyebrow">On the Road</span>
+          <h2 class="sectionHeader__title">Tour Dates</h2>
+          <hr class="sectionDivider" />
+          <p class="sectionHeader__subtitle">
+            Catch us live. No two nights are the same.
+          </p>
+        </div>
+
+        <div>
+          <div class="eventCard">
+            <div class="eventCard__date">
+              <span class="eventCard__month">Apr</span>
+              <span class="eventCard__day">12</span>
+            </div>
+            <div class="eventCard__info">
+              <p class="eventCard__venue">Red Rocks Amphitheatre</p>
+              <p class="eventCard__location">Morrison, Colorado</p>
+              <div class="eventCard__meta">
+                <span class="eventCard__tag">Outdoor</span>
+                <span class="eventCard__tag">All Ages</span>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="btn btn--secondary btn--sm"
+              style="align-self: center; flex-shrink: 0"
+              >Tickets</a
+            >
+          </div>
+
+          <div class="eventCard">
+            <div class="eventCard__date">
+              <span class="eventCard__month">Apr</span>
+              <span class="eventCard__day">19</span>
+            </div>
+            <div class="eventCard__info">
+              <p class="eventCard__venue">The Ryman Auditorium</p>
+              <p class="eventCard__location">Nashville, Tennessee</p>
+              <div class="eventCard__meta">
+                <span class="eventCard__tag">Indoor</span>
+                <span class="eventCard__tag">18+</span>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="btn btn--secondary btn--sm"
+              style="align-self: center; flex-shrink: 0"
+              >Tickets</a
+            >
+          </div>
+
+          <div class="eventCard">
+            <div class="eventCard__date">
+              <span class="eventCard__month">May</span>
+              <span class="eventCard__day">03</span>
+            </div>
+            <div class="eventCard__info">
+              <p class="eventCard__venue">Hollywood Bowl</p>
+              <p class="eventCard__location">Los Angeles, California</p>
+              <div class="eventCard__meta">
+                <span class="eventCard__tag">Outdoor</span>
+                <span class="eventCard__tag">All Ages</span>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="btn btn--secondary btn--sm"
+              style="align-self: center; flex-shrink: 0"
+              >Tickets</a
+            >
+          </div>
+
+          <div class="eventCard eventCard--soldOut">
+            <div class="eventCard__date">
+              <span class="eventCard__month">May</span>
+              <span class="eventCard__day">17</span>
+            </div>
+            <div class="eventCard__info">
+              <p class="eventCard__venue">Terminal 5</p>
+              <p class="eventCard__location">New York, New York</p>
+              <div class="eventCard__meta">
+                <span class="eventCard__tag eventCard__tag--soldOut"
+                  >Sold Out</span
+                >
+              </div>
+            </div>
+            <span
+              class="btn btn--ghost btn--sm"
+              style="align-self: center; flex-shrink: 0; opacity: 0.4"
+              >Sold Out</span
+            >
+          </div>
+
+          <div class="eventCard">
+            <div class="eventCard__date">
+              <span class="eventCard__month">Jun</span>
+              <span class="eventCard__day">07</span>
+            </div>
+            <div class="eventCard__info">
+              <p class="eventCard__venue">Glastonbury Festival</p>
+              <p class="eventCard__location">Somerset, England</p>
+              <div class="eventCard__meta">
+                <span class="eventCard__tag">Festival</span>
+                <span class="eventCard__tag">All Ages</span>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="btn btn--secondary btn--sm"
+              style="align-self: center; flex-shrink: 0"
+              >Tickets</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BAND MEMBERS ===== -->
+    <section class="section section--dark" id="band">
+      <div class="container">
+        <div class="sectionHeader">
+          <span class="sectionHeader__eyebrow">The Lineup</span>
+          <h2 class="sectionHeader__title">Meet the Band</h2>
+          <hr class="sectionDivider" />
+          <p class="sectionHeader__subtitle">
+            Four strangers who found the same frequency.
+          </p>
+        </div>
+
+        <div class="grid--4">
+          <div class="memberCard">
+            <div class="memberCard__photo">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"
+                alt="Ray Callahan"
+              />
+            </div>
+            <h3 class="memberCard__name">Ray Callahan</h3>
+            <p class="memberCard__role">Vocals &amp; Guitar</p>
+            <p class="memberCard__bio">
+              Voice like gravel and honey. Ray founded the band in a Phoenix
+              garage with nothing but a cheap Strat and a lot of nerve.
+            </p>
+          </div>
+
+          <div class="memberCard">
+            <div class="memberCard__photo">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80"
+                alt="Lena Cruz"
+              />
+            </div>
+            <h3 class="memberCard__name">Lena Cruz</h3>
+            <p class="memberCard__role">Bass &amp; Backing Vocals</p>
+            <p class="memberCard__bio">
+              Jazz-trained and punk-spirited, Lena holds the low end together
+              with a groove you feel before you hear it.
+            </p>
+          </div>
+
+          <div class="memberCard">
+            <div class="memberCard__photo">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80"
+                alt="Miles Donahue"
+              />
+            </div>
+            <h3 class="memberCard__name">Miles Donahue</h3>
+            <p class="memberCard__role">Lead Guitar</p>
+            <p class="memberCard__bio">
+              Self-taught and obsessive, Miles can coax sounds from a Les Paul
+              that have no business existing in the natural world.
+            </p>
+          </div>
+
+          <div class="memberCard">
+            <div class="memberCard__photo">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80"
+                alt="Priya Nair"
+              />
+            </div>
+            <h3 class="memberCard__name">Priya Nair</h3>
+            <p class="memberCard__role">Drums &amp; Percussion</p>
+            <p class="memberCard__bio">
+              Classically trained, rhythmically untameable. Priya's pocket is so
+              deep you could lose a week in it.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section section--surface" id="contact">
+      <div class="container">
+        <div class="sectionHeader">
+          <span class="sectionHeader__eyebrow">Get in Touch</span>
+          <h2 class="sectionHeader__title">Contact</h2>
+          <hr class="sectionDivider" />
+          <p class="sectionHeader__subtitle">
+            Bookings, press, or just want to say something — we actually read
+            these.
+          </p>
+        </div>
+
+        <form class="contactForm" novalidate>
+          <div class="contactForm__row">
+            <div class="contactForm__group">
+              <label class="contactForm__label" for="name">Name</label>
+              <input
+                class="contactForm__input"
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+              />
+            </div>
+            <div class="contactForm__group">
+              <label class="contactForm__label" for="email">Email</label>
+              <input
+                class="contactForm__input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="your@email.com"
+              />
+            </div>
+          </div>
+          <div class="contactForm__group">
+            <label class="contactForm__label" for="subject">Subject</label>
+            <select class="contactForm__select" id="subject" name="subject">
+              <option value="" disabled selected>Select a topic</option>
+              <option value="booking">Booking Inquiry</option>
+              <option value="press">Press / Media</option>
+              <option value="merch">Merch / Licensing</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="contactForm__group">
+            <label class="contactForm__label" for="message">Message</label>
+            <textarea
+              class="contactForm__textarea"
+              id="message"
+              name="message"
+              placeholder="Tell us what's on your mind..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div>
+            <p class="footer__brand">Grateful</p>
+            <p class="footer__tagline">
+              Making noise since 1995.<br />We'll keep going until they make us
+              stop.
+            </p>
+            <div class="footer__social">
+              <a href="#" class="footer__socialIcon" aria-label="Instagram"
+                >IG</a
+              >
+              <a href="#" class="footer__socialIcon" aria-label="Spotify">SP</a>
+              <a href="#" class="footer__socialIcon" aria-label="YouTube">YT</a>
+              <a href="#" class="footer__socialIcon" aria-label="X / Twitter"
+                >X</a
+              >
+            </div>
+          </div>
+
+          <div>
+            <p class="footer__heading">Navigate</p>
+            <ul class="footer__list">
+              <li><a href="#music" class="footer__link">Music</a></li>
+              <li><a href="#tour" class="footer__link">Tour</a></li>
+              <li><a href="#band" class="footer__link">Band</a></li>
+              <li><a href="#contact" class="footer__link">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer__heading">Business</p>
+            <ul class="footer__list">
+              <li><a href="#" class="footer__link">Booking</a></li>
+              <li><a href="#" class="footer__link">Press Kit</a></li>
+              <li><a href="#" class="footer__link">Licensing</a></li>
+              <li><a href="#" class="footer__link">Merch</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copy">
+            &copy; 2026 The Grateful Band. All rights reserved.
+          </p>
+          <p class="footer__copy">Built with love and too much coffee.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

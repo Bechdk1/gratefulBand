@@ -1,0 +1,68 @@
+@use '../variables/spacing' as spacing;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// GRID LAYOUTS
+// ============================================================
+
+// Generic responsive card grid
+// Usage: <div class="cardGrid cardGrid--3">
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: auto;
+  justify-content: start;
+  align-items: start;
+  gap: spacing.$spacingComponentGap;
+
+  @include mix.respondTo(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Column count modifiers
+.cardGrid--2 {
+  @include mix.respondTo(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cardGrid--3 {
+  @include mix.respondTo(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mix.respondTo(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cardGrid--4 {
+  @include mix.respondTo(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mix.respondTo(xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// Two-column split layout — bio text + image, etc.
+.splitLayout {
+  @include mix.flexContainer($flexD: column, $gap: spacing.$spacing12);
+
+  @include mix.respondTo(md) {
+    flex-direction: row;
+    align-items: center;
+    gap: spacing.$spacing16;
+
+    > * { flex: 1; }
+  }
+}
+
+// Reversed split — image left, text right alternates
+.splitLayout--reverse {
+  @include mix.respondTo(md) {
+    flex-direction: row-reverse;
+  }
+}

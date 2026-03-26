@@ -1,0 +1,65 @@
+@use '../variables/colors' as colors;
+@use '../variables/spacing' as spacing;
+@use '../variables/typography' as typo;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// ALBUM CARD
+// ============================================================
+
+.albumCard {
+  background-color: colors.$colorSurface;
+  border: 1px solid colors.$colorBorder;
+  border-radius: spacing.$radiusMd;
+  overflow: hidden;
+  @include mix.transition(transform box-shadow);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  &__artwork {
+    @include mix.aspectRatio(1, 1);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      @include mix.transition(transform);
+    }
+  }
+
+  &:hover &__artwork img { transform: scale(1.05); }
+
+  &__body {
+    padding: spacing.$spacing6;
+  }
+
+  &__year {
+    font-size: typo.$fontSizeXs;
+    color: colors.$colorAccent;
+    letter-spacing: typo.$letterSpacingWide;
+    text-transform: uppercase;
+    margin-bottom: spacing.$spacing2;
+  }
+
+  &__title {
+    font-family: typo.$fontFamilyDisplay;
+    font-size: typo.$fontSizeLg;
+    font-weight: typo.$fontWeightBold;
+    color: colors.$colorTextPrimary;
+    margin-bottom: spacing.$spacing2;
+  }
+
+  &__trackCount {
+    font-size: typo.$fontSizeSm;
+    color: colors.$colorTextMuted;
+    margin-bottom: spacing.$spacing6;
+  }
+
+  &__actions {
+    @include mix.flexContainer($gap: spacing.$spacing3);
+  }
+}

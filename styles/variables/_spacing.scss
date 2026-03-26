@@ -1,0 +1,43 @@
+// ============================================================
+// SPACING
+// ============================================================
+
+// --- Base unit ---
+$spacingUnit: 8px;
+
+// --- Scale ---
+$spacing0:  0;
+$spacing1:  4px;    // $spacingUnit * 0.5
+$spacing2:  8px;    // $spacingUnit * 1
+$spacing3:  12px;   // $spacingUnit * 1.5
+$spacing4:  16px;   // $spacingUnit * 2
+$spacing5:  20px;   // $spacingUnit * 2.5
+$spacing6:  24px;   // $spacingUnit * 3
+$spacing8:  32px;   // $spacingUnit * 4
+$spacing10: 40px;   // $spacingUnit * 5
+$spacing12: 48px;   // $spacingUnit * 6
+$spacing16: 64px;   // $spacingUnit * 8
+$spacing20: 80px;   // $spacingUnit * 10
+$spacing24: 96px;   // $spacingUnit * 12
+$spacing32: 128px;  // $spacingUnit * 16
+
+// --- Semantic spacing ---
+$spacingComponentGap: $spacing6;   // gap between items in a component
+$spacingSectionPad:   $spacing20;  // top/bottom padding for page sections
+$spacingContainerPad: $spacing6;   // horizontal padding inside container
+
+// --- Border radius ---
+$radiusSm:   4px;
+$radiusMd:   8px;
+$radiusLg:   16px;
+$radiusPill: 9999px;
+$radiusNone: 0;
+
+// --- Z-index layers ---
+$zBase:     0;
+$zRaised:   10;
+$zDropdown: 100;
+$zSticky:   200;
+$zOverlay:  300;
+$zModal:    400;
+$zToast:    500;

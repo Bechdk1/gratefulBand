@@ -1,0 +1,125 @@
+@use '../variables/breakpoints' as bp;
+
+// ============================================================
+// GRID
+// ============================================================
+
+@mixin gridContainer(
+  $colCount: 1,
+  $rowCount: 1,
+  $justify: center,
+  $align: center
+) {
+  display: grid;
+  grid-template-columns: repeat($colCount, 1fr);
+  grid-template-rows: repeat($rowCount, 1fr);
+  justify-content: $justify;
+  align-items: $align;
+}
+
+// ============================================================
+// FLEX
+// ============================================================
+
+@mixin flexContainer(
+  $flexD: row,
+  $justify: flex-start,
+  $align: stretch,
+  $wrap: nowrap,
+  $gap: 0
+) {
+  display: flex;
+  flex-direction: $flexD;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+  gap: $gap;
+}
+
+// ============================================================
+// RESPONSIVE — mobile-first
+// Usage: @include mix.respondTo(md) { ... }
+// ============================================================
+
+@mixin respondTo($size) {
+  @if $size == xs {
+    @media (min-width: bp.$bpXs) { @content; }
+  } @else if $size == sm {
+    @media (min-width: bp.$bpSm) { @content; }
+  } @else if $size == md {
+    @media (min-width: bp.$bpMd) { @content; }
+  } @else if $size == lg {
+    @media (min-width: bp.$bpLg) { @content; }
+  } @else if $size == xl {
+    @media (min-width: bp.$bpXl) { @content; }
+  } @else if $size == 2xl {
+    @media (min-width: bp.$bp2xl) { @content; }
+  }
+}
+
+// Desktop-down queries
+// Usage: @include mix.respondBelow(md) { ... }
+
+@mixin respondBelow($size) {
+  @if $size == xs {
+    @media (max-width: calc(bp.$bpXs - 1px)) { @content; }
+  } @else if $size == sm {
+    @media (max-width: calc(bp.$bpSm - 1px)) { @content; }
+  } @else if $size == md {
+    @media (max-width: calc(bp.$bpMd - 1px)) { @content; }
+  } @else if $size == lg {
+    @media (max-width: calc(bp.$bpLg - 1px)) { @content; }
+  } @else if $size == xl {
+    @media (max-width: calc(bp.$bpXl - 1px)) { @content; }
+  }
+}
+
+// ============================================================
+// VISUAL UTILITIES
+// ============================================================
+
+// Full-coverage background image with colour overlay
+// Usage: @include mix.bgCover('/img/hero.jpg', rgba(0,0,0,0.5))
+@mixin bgCover($imgUrl, $overlayColor: rgba(0, 0, 0, 0.5)) {
+  background-image: linear-gradient($overlayColor, $overlayColor), url($imgUrl);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+// Consistent CSS transition
+// Usage: @include mix.transition(opacity transform)
+@mixin transition($props: all, $duration: 0.25s, $easing: ease-in-out) {
+  $transitions: ();
+  @each $prop in $props {
+    $transitions: append($transitions, $prop $duration $easing, comma);
+  }
+  transition: $transitions;
+}
+
+// Aspect-ratio box — for album art, video embeds
+// Usage: @include mix.aspectRatio(16, 9)
+@mixin aspectRatio($width: 1, $height: 1) {
+  aspect-ratio: #{$width} / #{$height};
+  overflow: hidden;
+}
+
+// Accessible screen-reader-only hiding
+@mixin visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Single-line text truncation with ellipsis
+@mixin truncateText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

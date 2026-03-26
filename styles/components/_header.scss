@@ -1,0 +1,30 @@
+@use '../variables/colors' as colors;
+@use '../variables/spacing' as spacing;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// HEADER
+// ============================================================
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: spacing.$zSticky;
+  background-color: transparent;
+  @include mix.transition(background-color box-shadow);
+
+  // JS adds this class when the user scrolls down
+  &--scrolled {
+    background-color: rgba(colors.$colorDark, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  &__inner {
+    padding-top: spacing.$spacing3;
+    padding-bottom: spacing.$spacing3;
+  }
+}

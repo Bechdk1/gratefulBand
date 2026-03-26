@@ -1,0 +1,93 @@
+// ============================================================
+// TheGrateFulBand — Main SCSS Entry Point
+// Compilation order: variables > mixins > layout > components
+// ============================================================
+
+// 1. Variables (no dependencies — load first)
+@use '../variables/colors'      as colors;
+@use '../variables/typography'  as typo;
+@use '../variables/spacing'     as spacing;
+@use '../variables/breakpoints' as bp;
+
+// 2. Mixins (depends on variables)
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// GLOBAL RESET
+// ============================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// ============================================================
+// BASE ELEMENT STYLES
+// ============================================================
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: typo.$fontFamilyBody;
+  font-size: typo.$fontSizeBase;
+  font-weight: typo.$fontWeightRegular;
+  line-height: typo.$lineHeightNormal;
+  color: colors.$colorTextPrimary;
+  background-color: colors.$colorBackground;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: typo.$fontFamilyDisplay;
+  font-weight: typo.$fontWeightBold;
+  line-height: typo.$lineHeightTight;
+  color: colors.$colorTextPrimary;
+}
+
+a {
+  color: colors.$colorAccent;
+  text-decoration: none;
+  @include mix.transition(color);
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+// ============================================================
+// 3. LAYOUT
+// ============================================================
+
+@use '../layout/container';
+@use '../layout/sections';
+@use '../layout/grid';
+
+// ============================================================
+// 4. COMPONENTS
+// ============================================================
+
+@use '../components/button';
+@use '../components/nav';
+@use '../components/header';
+@use '../components/hero';
+@use '../components/albumCard';
+@use '../components/eventCard';
+@use '../components/memberCard';
+@use '../components/contactForm';
+@use '../components/footer';

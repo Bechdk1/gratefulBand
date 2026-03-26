@@ -1,0 +1,86 @@
+@use '../variables/colors' as colors;
+@use '../variables/spacing' as spacing;
+@use '../variables/typography' as typo;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// CONTACT FORM
+// ============================================================
+
+.contactForm {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+
+  &__group {
+    margin-bottom: spacing.$spacing6;
+  }
+
+  &__label {
+    display: block;
+    font-size: typo.$fontSizeSm;
+    font-weight: typo.$fontWeightSemiBold;
+    letter-spacing: typo.$letterSpacingWide;
+    text-transform: uppercase;
+    color: colors.$colorTextSecondary;
+    margin-bottom: spacing.$spacing2;
+  }
+
+  &__input,
+  &__textarea,
+  &__select {
+    width: 100%;
+    padding: spacing.$spacing3 spacing.$spacing4;
+    background-color: colors.$colorSurface;
+    border: 1px solid colors.$colorBorder;
+    border-radius: spacing.$radiusSm;
+    color: colors.$colorTextPrimary;
+    font-family: typo.$fontFamilyBody;
+    font-size: typo.$fontSizeBase;
+    @include mix.transition(border-color box-shadow);
+    appearance: none;
+
+    &::placeholder { color: colors.$colorTextMuted; }
+
+    &:focus {
+      outline: none;
+      border-color: colors.$colorAccent;
+      box-shadow: 0 0 0 3px rgba(colors.$colorAccent, 0.15);
+    }
+  }
+
+  &__textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: typo.$lineHeightRelaxed;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: spacing.$spacing6;
+
+    @include mix.respondTo(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__submit {
+    width: 100%;
+
+    @include mix.respondTo(sm) { width: auto; }
+  }
+
+  &__error {
+    display: block;
+    margin-top: spacing.$spacing2;
+    font-size: typo.$fontSizeXs;
+    color: colors.$colorDanger;
+  }
+
+  // Submitting state — toggled by JS
+  &--submitting {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+}

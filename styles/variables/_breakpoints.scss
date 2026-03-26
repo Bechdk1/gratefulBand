@@ -1,0 +1,18 @@
+// ============================================================
+// BREAKPOINTS
+// ============================================================
+
+// --- Breakpoint values ---
+$bpXs:  480px;    // large phones
+$bpSm:  640px;    // small tablets / landscape phones
+$bpMd:  768px;    // tablets
+$bpLg:  1024px;   // small desktops / landscape tablets
+$bpXl:  1280px;   // desktops
+$bp2xl: 1536px;   // large desktops
+
+// --- Container max widths per breakpoint ---
+$containerMaxSm:  600px;
+$containerMaxMd:  720px;
+$containerMaxLg:  960px;
+$containerMaxXl:  1200px;
+$containerMax2xl: 1440px;

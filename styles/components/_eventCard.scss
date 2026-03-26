@@ -1,0 +1,88 @@
+@use '../variables/colors' as colors;
+@use '../variables/spacing' as spacing;
+@use '../variables/typography' as typo;
+@use '../mixins/mixins' as mix;
+
+// ============================================================
+// EVENT CARD
+// ============================================================
+
+.eventCard {
+  @include mix.flexContainer($align: flex-start, $gap: spacing.$spacing6);
+  padding: spacing.$spacing6;
+  border-bottom: 1px solid colors.$colorBorder;
+  @include mix.transition(background-color);
+
+  &:hover { background-color: colors.$colorSurface; }
+  &:last-child { border-bottom: none; }
+
+  // Date block — left column
+  &__date {
+    @include mix.flexContainer($flexD: column, $justify: center, $align: center);
+    min-width: 64px;
+    padding: spacing.$spacing3 spacing.$spacing4;
+    background-color: colors.$colorSurface;
+    border: 1px solid colors.$colorBorder;
+    border-radius: spacing.$radiusSm;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  &__month {
+    font-size: typo.$fontSizeXs;
+    font-weight: typo.$fontWeightBold;
+    letter-spacing: typo.$letterSpacingWide;
+    text-transform: uppercase;
+    color: colors.$colorAccent;
+  }
+
+  &__day {
+    font-family: typo.$fontFamilyDisplay;
+    font-size: typo.$fontSize2xl;
+    font-weight: typo.$fontWeightBlack;
+    color: colors.$colorTextPrimary;
+    line-height: 1;
+  }
+
+  // Info column — right side
+  &__info { flex: 1; }
+
+  &__venue {
+    font-family: typo.$fontFamilyDisplay;
+    font-size: typo.$fontSizeLg;
+    font-weight: typo.$fontWeightBold;
+    color: colors.$colorTextPrimary;
+    margin-bottom: spacing.$spacing1;
+  }
+
+  &__location {
+    font-size: typo.$fontSizeSm;
+    color: colors.$colorTextMuted;
+    margin-bottom: spacing.$spacing4;
+  }
+
+  &__meta {
+    @include mix.flexContainer($wrap: wrap, $gap: spacing.$spacing4);
+  }
+
+  &__tag {
+    font-size: typo.$fontSizeXs;
+    padding: spacing.$spacing1 spacing.$spacing3;
+    border-radius: spacing.$radiusPill;
+    background-color: rgba(colors.$colorAccent, 0.1);
+    color: colors.$colorAccent;
+    letter-spacing: typo.$letterSpacingWide;
+    text-transform: uppercase;
+
+    &--soldOut {
+      background-color: rgba(colors.$colorDanger, 0.15);
+      color: colors.$colorDanger;
+    }
+  }
+
+  // Sold-out state
+  &--soldOut {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
